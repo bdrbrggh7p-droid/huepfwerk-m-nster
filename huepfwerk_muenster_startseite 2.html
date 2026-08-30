@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hüpfwerk Münster | Hüpfburgen mieten</title>
+  <meta name="description" content="Hüpfwerk Münster vermietet hochwertige Hüpfburgen für Kindergeburtstage, Hochzeiten, Firmenfeiern und Events in Münster und Umgebung.">
+  <style>
+    :root{
+      --blue:#1261d6;
+      --dark:#10244a;
+      --light:#f4f8ff;
+      --text:#24324a;
+      --white:#fff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,Helvetica,sans-serif;color:var(--text);line-height:1.6;background:#fff}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1120px,92%);margin:auto}
+
+    header{
+      position:sticky;top:0;z-index:20;background:#fff;
+      box-shadow:0 2px 16px rgba(0,0,0,.08)
+    }
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--dark);font-size:20px}
+    .logo-mark{font-size:32px;color:var(--blue)}
+    .navlinks{display:flex;gap:28px;align-items:center;font-weight:700}
+    .navlinks a:hover{color:var(--blue)}
+    .btn{
+      display:inline-block;background:var(--blue);color:#fff;padding:13px 21px;
+      border-radius:12px;font-weight:800;border:none;cursor:pointer
+    }
+    .btn:hover{filter:brightness(.93)}
+    .btn-light{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+
+    .hero{
+      min-height:590px;display:flex;align-items:center;
+      background:
+        linear-gradient(90deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.82) 42%,rgba(255,255,255,.15) 100%),
+        url("https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1800&q=85") center/cover;
+    }
+    .hero-content{max-width:650px;padding:80px 0}
+    .eyebrow{color:var(--blue);font-weight:900;text-transform:uppercase;letter-spacing:1px}
+    h1{font-size:clamp(42px,6vw,72px);line-height:1.02;color:var(--dark);margin:12px 0 22px}
+    h1 span{color:var(--blue)}
+    .hero p{font-size:20px;max-width:600px;margin-bottom:30px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+
+    .benefits{
+      margin-top:-45px;position:relative;background:#fff;border-radius:22px;
+      box-shadow:0 12px 40px rgba(0,0,0,.12);padding:28px;
+      display:grid;grid-template-columns:repeat(4,1fr);gap:25px
+    }
+    .benefit{display:flex;gap:13px}
+    .icon{font-size:30px}
+    .benefit strong{display:block;color:var(--dark)}
+    .benefit small{color:#60708a}
+
+    section{padding:90px 0}
+    .section-head{text-align:center;margin-bottom:40px}
+    .section-head .eyebrow{font-size:14px}
+    h2{font-size:42px;line-height:1.1;color:var(--dark);margin-top:5px}
+
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .card{
+      background:#fff;border-radius:18px;overflow:hidden;
+      box-shadow:0 8px 30px rgba(16,36,74,.10);border:1px solid #e7edf7
+    }
+    .card img{width:100%;height:230px;object-fit:cover;display:block}
+    .card-body{padding:22px}
+    .card h3{color:var(--dark);font-size:22px;margin-bottom:9px}
+    .meta{font-size:14px;color:#68768b;margin-bottom:12px}
+    .price{font-size:20px;color:var(--blue);font-weight:900;margin-bottom:16px}
+    .card .btn{width:100%;text-align:center}
+
+    .steps{background:var(--light)}
+    .step-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+    .step-number{
+      width:58px;height:58px;border-radius:50%;background:var(--blue);color:#fff;
+      display:flex;align-items:center;justify-content:center;margin:0 auto 16px;
+      font-size:22px;font-weight:900
+    }
+    .step h3{color:var(--dark);margin-bottom:7px}
+
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .review{padding:25px;border:1px solid #e5ebf5;border-radius:18px;box-shadow:0 5px 20px rgba(0,0,0,.05)}
+    .stars{color:#f6ad16;font-size:20px;margin-bottom:10px}
+    .review strong{display:block;margin-top:15px;color:var(--dark)}
+
+    .contact{
+      background:var(--blue);color:#fff;border-radius:25px;padding:50px;
+      display:grid;grid-template-columns:1.4fr 1fr;gap:40px
+    }
+    .contact h2{color:#fff;margin-bottom:10px}
+    .contact p{opacity:.92}
+    .contact-info{display:grid;gap:15px}
+    .contact-info div{background:rgba(255,255,255,.12);padding:15px;border-radius:12px}
+
+    footer{background:#0c1d3d;color:#dce6f7;padding:35px 0}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    footer a:hover{color:#fff}
+
+    @media(max-width:850px){
+      .navlinks{display:none}
+      .benefits,.cards,.reviews{grid-template-columns:1fr 1fr}
+      .step-grid{grid-template-columns:1fr 1fr}
+      .contact{grid-template-columns:1fr}
+    }
+    @media(max-width:560px){
+      .hero{min-height:620px;background:
+        linear-gradient(90deg,rgba(255,255,255,.94),rgba(255,255,255,.78)),
+        url("https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1000&q=85") center/cover}
+      .hero-content{padding:55px 0}
+      h1{font-size:44px}
+      .hero p{font-size:17px}
+      .benefits,.cards,.reviews,.step-grid{grid-template-columns:1fr}
+      section{padding:65px 0}
+      h2{font-size:34px}
+      .contact{padding:30px 22px}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#">
+        <span class="logo-mark">🏰</span>
+        <span>HÜPFWERK<br>MÜNSTER</span>
+      </a>
+      <div class="navlinks">
+        <a href="#start">Startseite</a>
+        <a href="#huepfburgen">Hüpfburgen</a>
+        <a href="#preise">Preise</a>
+        <a href="#ablauf">Ablauf</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+      <a class="btn" href="#kontakt">Jetzt anfragen</a>
+    </nav>
+  </div>
+</header>
+
+<main id="start">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">Hüpfwerk Münster</div>
+        <h1>Hüpfspaß für <span>Münster</span> & Umgebung</h1>
+        <p>Hochwertige Hüpfburgen für Kindergeburtstage, Hochzeiten, Firmenfeiern, Vereinsfeste und viele weitere Events.</p>
+        <div class="actions">
+          <a class="btn" href="#kontakt">📅 Hüpfburg anfragen</a>
+          <a class="btn btn-light" href="#huepfburgen">Unsere Hüpfburgen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="benefits">
+      <div class="benefit"><span class="icon">🚚</span><div><strong>Lieferung</strong><small>Pünktlich zu deinem Event</small></div></div>
+      <div class="benefit"><span class="icon">🔧</span><div><strong>Aufbau & Abbau</strong><small>Auf Wunsch komplett durch uns</small></div></div>
+      <div class="benefit"><span class="icon">🛡️</span><div><strong>Sicher & geprüft</strong><small>Hochwertige Ausstattung</small></div></div>
+      <div class="benefit"><span class="icon">✨</span><div><strong>Sauber</strong><small>Gründlich gereinigt</small></div></div>
+    </div>
+  </div>
+
+  <section id="huepfburgen">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Unsere beliebtesten</div>
+        <h2>Hüpfburgen</h2>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=900&q=85" alt="Hüpfburg im Garten">
+          <div class="card-body">
+            <h3>Blue Schlossburg</h3>
+            <div class="meta">📐 8,70 × 3,70 × 6,40 m · 👧 bis zu 12 Kinder</div>
+            <div class="price">ab 189 € / Tag</div>
+            <a class="btn" href="#kontakt">Diese Hüpfburg anfragen</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1535572290543-960a8046f5af?auto=format&fit=crop&w=900&q=85" alt="Kinder spielen draußen">
+          <div class="card-body">
+            <h3>Dschungel Abenteuer</h3>
+            <div class="meta">📐 6,00 × 5,00 × 4,50 m · 👧 bis zu 10 Kinder</div>
+            <div class="price">ab 179 € / Tag</div>
+            <a class="btn" href="#kontakt">Diese Hüpfburg anfragen</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?auto=format&fit=crop&w=900&q=85" alt="Kinderfest">
+          <div class="card-body">
+            <h3>Prinzessinnen Schloss</h3>
+            <div class="meta">📐 5,50 × 4,50 × 4,20 m · 👧 bis zu 8 Kinder</div>
+            <div class="price">ab 169 € / Tag</div>
+            <a class="btn" href="#kontakt">Diese Hüpfburg anfragen</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="preise" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Transparent & einfach</div>
+        <h2>Unsere Preise</h2>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="card-body">
+          <h3>Tagesmiete</h3><div class="price">189 €</div>
+          <div class="meta">bis zu 8 Stunden</div>
+          <p>Ideal für Kindergeburtstage und kleinere Events.</p>
+        </div></article>
+        <article class="card"><div class="card-body">
+          <h3>Wochenende</h3><div class="price">349 €</div>
+          <div class="meta">Freitag bis Sonntag</div>
+          <p>Mehr Zeit zum Feiern und Spielen.</p>
+        </div></article>
+        <article class="card"><div class="card-body">
+          <h3>Zusatzleistungen</h3>
+          <p><strong>Lieferung bis 10 km:</strong> 35 €</p>
+          <p><strong>Aufbau:</strong> 30 €</p>
+          <p><strong>Abbau:</strong> 30 €</p>
+          <p><strong>Reinigung:</strong> ab 20 €</p>
+        </div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="ablauf" class="steps">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">So einfach geht's</div>
+        <h2>In 4 Schritten zur Hüpfburg</h2>
+      </div>
+      <div class="step-grid">
+        <div class="step"><div class="step-number">1</div><h3>Anfrage stellen</h3><p>Datum, Ort und gewünschte Hüpfburg auswählen.</p></div>
+        <div class="step"><div class="step-number">2</div><h3>Angebot erhalten</h3><p>Wir prüfen die Verfügbarkeit und melden uns.</p></div>
+        <div class="step"><div class="step-number">3</div><h3>Lieferung & Aufbau</h3><p>Wir liefern pünktlich und bauen alles auf.</p></div>
+        <div class="step"><div class="step-number">4</div><h3>Spaß haben!</h3><p>Feiern, hüpfen und den Tag genießen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Das sagen unsere Kunden</div>
+        <h2>★★★★★</h2>
+      </div>
+      <div class="reviews">
+        <div class="review"><div class="stars">★★★★★</div><p>„Super Service von Anfang bis Ende! Die Kinder hatten riesigen Spaß.“</p><strong>Lisa M.</strong><small>Kindergeburtstag</small></div>
+        <div class="review"><div class="stars">★★★★★</div><p>„Pünktlich, zuverlässig und sehr freundlich. Die Hüpfburg war sauber und top.“</p><strong>Markus B.</strong><small>Familienfeier</small></div>
+        <div class="review"><div class="stars">★★★★★</div><p>„Für unsere Feier war die Hüpfburg perfekt. Gerne wieder!“</p><strong>Sophie & Tom</strong><small>Hochzeit</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="container">
+      <div class="contact">
+        <div>
+          <div class="eyebrow" style="color:#fff">Bereit für Hüpfspaß?</div>
+          <h2>Jetzt Hüpfburg anfragen</h2>
+          <p>Schreib uns und wir prüfen dein Wunschdatum. Die folgenden Kontaktdaten sind zunächst Beispieldaten.</p>
+          <br>
+          <a class="btn btn-light" href="mailto:info@huepfwerk-muenster.de">✉ Anfrage per E-Mail</a>
+        </div>
+        <div class="contact-info">
+          <div>📞 <strong>Telefon</strong><br>0151 12345678</div>
+          <div>✉️ <strong>E-Mail</strong><br>info@huepfwerk-muenster.de</div>
+          <div>📍 <strong>Einsatzgebiet</strong><br>Münster & Umgebung bis ca. 30 km</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div><strong>HÜPFWERK MÜNSTER</strong><br><small>Hüpfburgen für dein Event</small></div>
+    <div><a href="#">Impressum</a> · <a href="#">Datenschutz</a></div>
+    <div>© 2026 Hüpfwerk Münster</div>
+  </div>
+</footer>
+
+</body>
+</html>
